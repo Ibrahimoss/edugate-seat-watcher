@@ -1,0 +1,19 @@
+name: watch
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long to keep checking (0 = one check)"
+        default: "350"
+concurrency:
+  group: watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u watcher.py "${{ inputs.minutes || '350' }}"
+        env:
+          MAIL_URL: ${{ secrets.MAIL_URL }}
